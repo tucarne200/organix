@@ -1,0 +1,70 @@
+---
+
+const year = new Date().getFullYear();
+const categorias = [
+  { name: 'Jabones Artesanales', slug: 'jabones-artesanales' },
+  { name: 'Cremas y Lociones', slug: 'cremas-y-lociones' },
+  { name: 'Cuidado Facial', slug: 'cuidado-facial' },
+  { name: 'Cuidado Capilar', slug: 'cuidado-capilar' },
+  { name: 'Aceites y Serum', slug: 'aceites-y-serum' },
+];
+---
+
+<footer class="bg-forest text-white/80 mt-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+      <div class="sm:col-span-2 lg:col-span-1">
+        <div class="flex items-center gap-2 mb-4">
+          <svg class="w-7 h-7 text-nature-300" viewBox="0 0 32 32" fill="none">
+            <path d="M16 4C12 4 6 8 6 16C6 24 12 28 16 28C20 28 26 24 26 16C26 8 20 4 16 4Z" stroke="currentColor" stroke-width="2" fill="none"/>
+            <path d="M10 18C12 14 14 13 16 13C18 13 20 14 22 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="font-heading text-xl font-semibold text-white">Organix</span>
+        </div>
+        <p class="text-sm text-white/60 leading-relaxed max-w-xs">
+          Productos naturales de cuidado personal. Hechos con ingredientes de la más alta calidad para tu bienestar.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="font-heading text-sm font-semibold text-white mb-4">Productos</h4>
+        <ul class="space-y-2.5">
+          {categorias.map(cat => (
+            <li>
+              <a href={`/categorias/${cat.slug}`} class="text-sm text-white/60 hover:text-nature-300 transition-colors">{cat.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading text-sm font-semibold text-white mb-4">Enlaces</h4>
+        <ul class="space-y-2.5">
+          <li><a href="/" class="text-sm text-white/60 hover:text-nature-300 transition-colors">Inicio</a></li>
+          <li><a href="/productos" class="text-sm text-white/60 hover:text-nature-300 transition-colors">Todos los productos</a></li>
+          <li><a href="/categorias" class="text-sm text-white/60 hover:text-nature-300 transition-colors">Categorías</a></li>
+          <li><a href="/contacto" class="text-sm text-white/60 hover:text-nature-300 transition-colors">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-heading text-sm font-semibold text-white mb-4">Contacto</h4>
+        <ul class="space-y-2.5 text-sm text-white/60">
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-nature-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span>hola@organix.mx</span>
+          </li>
+          <li class="flex items-start gap-2">
+            <svg class="w-4 h-4 mt-0.5 shrink-0 text-nature-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span>Ciudad de México, MX</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10 mt-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-white/40">
+      <p>&copy; {year} Organix. Todos los derechos reservados.</p>
+      <p>Hecho con ❤️ y naturaleza</p>
+    </div>
+  </div>
+</footer>

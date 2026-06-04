@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+const productos = await getCollection('productos');
+const categorias = [...new Set(productos.map(p => p.data.categoria))].sort();
+
+export interface Props {
+  mobile?: boolean;
+  showTitle?: boolean;
+}
+
+const { mobile, showTitle } = Astro.props;
+---
+
+<div class={mobile ? 'space-y-2' : 'space-y-2'}>
+  {showTitle && <h3 class="text-xs font-semibold text-bark uppercase tracking-wider">Categorías</h3>}
+  <div class={mobile ? 'flex flex-col gap-2' : 'flex flex-wrap gap-2'}>
+    {categorias.map(cat => (
+      <a
+        href={`/categorias/${encodeURIComponent(cat.toLowerCase().replace(/\s+/g, '-'))}`}
+        class={mobile
+          ? 'text-sm text-bark hover:text-nature-500 transition-colors'
+          : 'inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium bg-beige text-bark hover:bg-nature-100 hover:text-nature-700 transition-colors'
+        }
+      >
+        {cat}
+      </a>
+    ))}
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const currentPath = window.location.pathname;
+    document.querySelectorAll('a[href^="/categorias/"]').forEach(a => {
+      if (a.getAttribute('href') === currentPath) {
+        a.classList.add('text-nature-500', 'font-semibold');
+      }
+    });
+  });
+</script>

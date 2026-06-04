@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CategoryNav from '../../components/CategoryNav.astro';
+import { getCollection } from 'astro:content';
+
+export async function getStaticPaths() {
+  const productos = await getCollection('productos');
+  const categorias = [...new Set(productos.map(p => p.data.categoria))];
+  return categorias.map(cat => ({
+    params: { categoria: cat.toLowerCase().replace(/\s+/g, '-') },
+    props: { categoria: cat },
+  }));
+}
+
+const { categoria } = Astro.props;
+const productos = await getCollection('productos');
+const filtrados = productos
+  .filter(p => p.data.categoria === categoria)
+  .sort((a, b) => a.data.orden - b.data.orden);
+
+const count = filtrados.length;
+---
+
+<BaseLayout title={categoria} description={`Productos de ${categoria} — Organix Cuidado Natural`}>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+    <nav class="flex items-center gap-2 text-sm text-bark/60 mb-8">
+      <a href="/" class="hover:text-nature-500 transition-colors">Inicio</a>
+      <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      <a href="/categorias" class="hover:text-nature-500 transition-colors">Categorías</a>
+      <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+      <span class="text-forest font-medium">{categoria}</span>
+    </nav>
+
+    <div class="mb-10">
+      <h1 class="font-heading text-3xl sm:text-4xl font-bold text-forest mb-3">{categoria}</h1>
+      <p class="text-bark/70">{count} producto{count !== 1 ? 's' : ''}</p>
+    </div>
+
+    <div class="lg:grid lg:grid-cols-4 lg:gap-8">
+      <aside class="lg:col-span-1 mb-8 lg:mb-0">
+        <div class="sticky top-24 space-y-6">
+          <CategoryNav showTitle />
+        </div>
+      </aside>
+
+      <div class="lg:col-span-3">
+        {count > 0 ? (
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+            {filtrados.map(p => (
+              <ProductCard product={p} />
+            ))}
+          </div>
+        ) : (
+          <div class="text-center py-16">
+            <p class="text-bark/70">No hay productos en esta categoría aún.</p>
+            <a href="/productos" class="inline-block mt-4 text-nature-500 hover:text-nature-600 font-medium transition-colors">
+              Ver todos los productos →
+            </a>
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</BaseLayout>

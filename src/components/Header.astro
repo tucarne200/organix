@@ -1,0 +1,55 @@
+---
+import CategoryNav from './CategoryNav.astro';
+---
+
+<header class="bg-white/90 backdrop-blur-sm border-b border-beige sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+      <a href="/" class="flex items-center gap-2 text-forest hover:text-nature-500 transition-colors">
+        <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 4C12 4 6 8 6 16C6 24 12 28 16 28C20 28 26 24 26 16C26 8 20 4 16 4Z" stroke="currentColor" stroke-width="2" fill="none"/>
+          <path d="M10 18C12 14 14 13 16 13C18 13 20 14 22 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+          <path d="M12 12L14 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M20 12L18 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="font-heading text-xl lg:text-2xl font-semibold">Organix</span>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-8">
+        <a href="/" class="text-sm font-medium text-bark hover:text-nature-500 transition-colors">Inicio</a>
+        <a href="/productos" class="text-sm font-medium text-bark hover:text-nature-500 transition-colors">Productos</a>
+        <a href="/categorias" class="text-sm font-medium text-bark hover:text-nature-500 transition-colors">Categorías</a>
+        <a href="/contacto" class="text-sm font-medium text-bark hover:text-nature-500 transition-colors">Contacto</a>
+      </nav>
+
+      <button id="menu-toggle" class="lg:hidden p-2 text-forest hover:text-nature-500 transition-colors" aria-label="Abrir menú">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden lg:hidden bg-white/95 backdrop-blur-sm border-b border-beige">
+    <nav class="max-w-7xl mx-auto px-4 py-4 space-y-3">
+      <a href="/" class="block text-sm font-medium text-bark hover:text-nature-500 transition-colors">Inicio</a>
+      <a href="/productos" class="block text-sm font-medium text-bark hover:text-nature-500 transition-colors">Productos</a>
+      <a href="/categorias" class="block text-sm font-medium text-bark hover:text-nature-500 transition-colors">Categorías</a>
+      <a href="/contacto" class="block text-sm font-medium text-bark hover:text-nature-500 transition-colors">Contacto</a>
+      <hr class="border-beige my-3" />
+      <CategoryNav mobile />
+    </nav>
+  </div>
+</header>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    if (toggle && menu) {
+      toggle.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+      });
+    }
+  });
+</script>
