@@ -40,13 +40,17 @@ const categoryLink = `/categorias/${encodeURIComponent(categorySlug)}`;
     <div class="lg:grid lg:grid-cols-5 lg:gap-12">
       <div class="lg:col-span-3 mb-8 lg:mb-0">
         <div class="aspect-square bg-gradient-to-br from-nature-50 via-cream to-beige rounded-3xl flex items-center justify-center p-12 border border-beige/50">
-          <div class="w-full h-full rounded-2xl bg-white/40 flex items-center justify-center">
-            <svg class="w-32 h-32 text-nature-300" viewBox="0 0 128 128" fill="none">
-              <rect x="24" y="40" width="80" height="72" rx="8" stroke="currentColor" stroke-width="2.5" fill="none"/>
-              <path d="M40 40V32a8 8 0 018-8h32a8 8 0 018 8v8" stroke="currentColor" stroke-width="2.5" fill="none"/>
-              <path d="M56 64l8 8 16-16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
+          {data.imagen && data.imagen !== '/images/placeholder.svg' ? (
+            <img src={data.imagen} alt={data.title} width="800" height="800" class="w-full h-full object-contain rounded-2xl" />
+          ) : (
+            <div class="w-full h-full rounded-2xl bg-white/40 flex items-center justify-center">
+              <svg class="w-32 h-32 text-nature-300" viewBox="0 0 128 128" fill="none">
+                <rect x="24" y="40" width="80" height="72" rx="8" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                <path d="M40 40V32a8 8 0 018-8h32a8 8 0 018 8v8" stroke="currentColor" stroke-width="2.5" fill="none"/>
+                <path d="M56 64l8 8 16-16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          )}
         </div>
       </div>
 
@@ -63,13 +67,27 @@ const categoryLink = `/categorias/${encodeURIComponent(categorySlug)}`;
         <h1 class="font-heading text-3xl sm:text-4xl font-bold text-forest mb-3">{data.title}</h1>
         <p class="text-bark/70 mb-6">{data.descripcion_corta}</p>
 
-        <div class="font-heading text-3xl font-bold text-forest mb-8">${data.precio.toFixed(2)}</div>
+        <div class="font-heading text-3xl font-bold text-forest mb-8">{data.precio}</div>
 
         {data.tags.length > 0 && (
           <div class="flex flex-wrap gap-2 mb-6">
             {data.tags.map(tag => (
               <span class="text-xs px-3 py-1 rounded-full bg-nature-50 text-nature-600 font-medium">{tag}</span>
             ))}
+          </div>
+        )}
+
+        {data.beneficios.length > 0 && (
+          <div class="bg-cream rounded-2xl p-5 mb-8">
+            <h3 class="font-heading font-semibold text-forest mb-3">Beneficios</h3>
+            <ul class="space-y-1.5">
+              {data.beneficios.map(b => (
+                <li class="flex items-start gap-2 text-sm text-bark/80">
+                  <svg class="w-4 h-4 mt-0.5 text-nature-500 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path d="M16.7 5.3a1 1 0 010 1.4l-7 7a1 1 0 01-1.4 0l-3-3a1 1 0 111.4-1.4l2.3 2.3 6.3-6.3a1 1 0 011.4 0z"/></svg>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         )}
 
