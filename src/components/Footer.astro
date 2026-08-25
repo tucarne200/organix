@@ -1,13 +1,12 @@
 ---
+import { getCollection } from 'astro:content';
 
 const year = new Date().getFullYear();
-const categorias = [
-  { name: 'Jabones Artesanales', slug: 'jabones-artesanales' },
-  { name: 'Cremas y Lociones', slug: 'cremas-y-lociones' },
-  { name: 'Cuidado Facial', slug: 'cuidado-facial' },
-  { name: 'Cuidado Capilar', slug: 'cuidado-capilar' },
-  { name: 'Aceites y Serum', slug: 'aceites-y-serum' },
-];
+const productos = await getCollection('productos');
+const categorias = [...new Set(productos.map(p => p.data.categoria))].sort().map(name => ({
+  name,
+  slug: name.toLowerCase().replace(/\s+/g, '-'),
+}));
 ---
 
 <footer class="bg-forest text-white/80 mt-16">
