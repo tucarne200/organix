@@ -1,5 +1,5 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://organix.pages.dev',
+  site: 'https://organix-ep4.pages.dev',
 });
